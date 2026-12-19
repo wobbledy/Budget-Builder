@@ -7,7 +7,7 @@ fetch("/api/expense")
     const data = {
       labels: categories,
       values: amounts,
-      colors: ["#FF6384", "#36A2EB", "#FFCE56"],
+      colors: ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0", "#9966FF", "#FF9F40", "#C9CBCF", "#8DD17E"],
       label: "Expenses",
       hoverOffset: 4,
       responsive: false,
@@ -17,7 +17,7 @@ fetch("/api/expense")
     const chartContainer = document.querySelector('#chart-container');
     const canvas = document.createElement('canvas');
     const chart = new Chart(canvas, {
-      type: 'pie',
+      type: 'doughnut',
       data: {
         labels: data.labels,
         datasets: [{
@@ -50,6 +50,10 @@ fetch("/api/expense")
     });
 
     chartContainer.appendChild(canvas);
+
+    // Adds up every expense for the total under the list
+    const total = amounts.reduce((sum, amount) => sum + parseFloat(amount), 0)
+    document.querySelector('#expense-total').textContent = '$' + total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
   })
 
 

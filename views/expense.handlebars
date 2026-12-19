@@ -5,13 +5,19 @@
 <div class="d-flex flex-wrap justify-content-center align-items-center expense-card">
   <div id="chart-container"></div>
 
-  <div>
+  <div class="expense-list">
     <h1>List of Expenses</h1>
     <ul>
       {{#each Expenses as |Expense|}}
-      <li>{{Expense.category}} - {{Expense.amount}} - {{format_date Expense.date}}</li>
+      <li>
+        <span><strong>{{Expense.category}}</strong> <small class="text-muted">{{format_date Expense.date}}</small></span>
+        <span class="dollar-amount">${{format_amount Expense.amount}}</span>
+      </li>
+      {{else}}
+      <li>No expenses yet. Add one from the Home page.</li>
       {{/each}}
     </ul>
+    <p class="expense-total">Total: <span id="expense-total">$0</span></p>
   </div>
 </div>
 
