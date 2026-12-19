@@ -34,6 +34,8 @@ plusBtns.forEach((btn, btnIndex) => {
     btn.addEventListener('click', e => {
         e.preventDefault()
         sectionContentElements[btnIndex].classList.toggle('hidden')
+        // Shows + when the section is closed and - when it's open
+        btn.innerHTML = sectionContentElements[btnIndex].classList.contains('hidden') ? '+' : '&minus;'
     })
 })
 
