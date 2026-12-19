@@ -8,13 +8,20 @@ body {
 }
 
 header, .project:not(:last-child) {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 header {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5em;
   align-items: center;
+}
+
+header nav a,
+header nav .no-button {
+  color: white;
+  font-weight: bold;
 }
 
 .no-button {
@@ -28,7 +35,7 @@ header {
 }
 
 .no-button:hover {
-  color: #065b83;
+  color: white;
   text-decoration: underline;
 }
 
@@ -39,10 +46,10 @@ header {
 }
 
 .home__title {
-  flex: 0 0 500px;
+  flex: 0 1 auto;
   margin: 0;
-  width: 60%;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -55,14 +62,51 @@ header {
 
 #budget {
   display: inline-block;
-  border: 1px solid #2c2c2c;
   padding: 1em;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+}
+
+/* login, signup and expense boxes */
+.form,
+.expense-card {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 1.5em;
+  border-radius: 8px;
+  margin-bottom: 1.5em;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.25em;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.expense-card {
+  gap: 2em;
+}
+
+.expense-card h1 {
+  font-size: 1.75rem;
+}
+
+main h2 {
+  color: white;
 }
 
 .budget-section h3 {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  border-radius: 4px;
   background-color: lightblue;
   padding: .5em;
   margin: 0;
@@ -71,7 +115,18 @@ header {
 .budget-section--input {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: .5em;
+}
+
+.budget-section--input input {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.budget-section .form-group {
+  margin: 1em 0 0;
 }
 
 .hidden {
